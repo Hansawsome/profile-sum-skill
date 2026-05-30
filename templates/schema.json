@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "profile-sum output",
+  "description": "Fixed leadership-profile schema produced by the profile-sum skill.",
+  "type": "object",
+  "required": ["name", "role", "sub", "career", "researchAreas", "achievements"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name + role noun (e.g. '박병준 대표 컨설턴트')."
+    },
+    "role": {
+      "type": "string",
+      "description": "English role tagline (e.g. 'Principal Consultant')."
+    },
+    "sub": {
+      "type": "string",
+      "description": "1–2 line subtitle: specialty + positioning. Newline allowed."
+    },
+    "image": {
+      "type": "string",
+      "description": "Optional path or URL to profile photo. Pass through if supplied; omit otherwise."
+    },
+    "career": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["title", "desc"],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Pattern: '현)/전) [기관·회사·프로그램] [직책]'."
+          },
+          "desc": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "array",
+                "items": { "type": "string" },
+                "minItems": 2,
+                "maxItems": 3
+              }
+            ],
+            "description": "Action → quantified result. String for one impact, array for 2–3 parallel impacts."
+          }
+        }
+      }
+    },
+    "researchAreas": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "string" },
+      "description": "Exactly 3 noun phrases. Ranked by angle-fit then breadth."
+    },
+    "achievements": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "string" },
+      "description": "Exactly 3 one-line impact statements (≤12 words each)."
+    }
+  }
+}

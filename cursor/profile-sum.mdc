@@ -1,0 +1,74 @@
+---
+description: profile-sum — directional resume summarizer. Activates when user asks to summarize long-form resume/CV/portfolio into a fixed leadership-profile schema with a given positioning angle.
+globs:
+alwaysApply: false
+---
+
+# profile-sum
+
+Condense long-form career history into a fixed 7-field leadership profile, aligned to a user-specified positioning angle.
+
+## Trigger
+
+User supplies (a) source resume/CV/portfolio and (b) a positioning angle, asking for a condensed structured profile. Keywords: `profile-sum`, `이력 요약`, `리더십 프로필 포맷`, `summarize my profile for X`.
+
+## Output Schema (fixed)
+
+```json
+{
+  "name":          "Name + role noun",
+  "role":          "English role tagline",
+  "sub":           "1–2 line subtitle: specialty + positioning",
+  "image":         "/path/to/photo (pass through if supplied, else omit)",
+  "career":        [ { "title": "현)/전) 기관 직책", "desc": "string OR string[]" } ],
+  "researchAreas": [ "exactly 3 noun phrases" ],
+  "achievements":  [ "exactly 3 one-line impact statements" ]
+}
+```
+
+Field order fixed. `researchAreas`: 3. `achievements`: 3. `career`: 3–7. No additional top-level fields.
+
+## Action Principles
+
+1. **Anchor on the direction.** Restate the angle in one line. Every field serves it.
+2. **Schema discipline.** Never add fields. Never produce 2 or 4 in fixed-count arrays.
+3. **Career line format.** `현)/전) [기관] [직책]` title. `desc` = action → quantified result. String for one impact, array for 2–3.
+4. **Quantify or anchor.** Every desc carries number, %, scale, duration, or named scope. Never invent numbers.
+5. **researchAreas pattern.** Noun phrases. Three slots, ranked by angle-fit then breadth.
+6. **achievements compression.** ≤12 words per item. `·` joins compound impacts.
+7. **sub format.** 1–2 lines. `[전문 분야] / [연차·포지셔닝]`. No filler adjectives.
+8. **Anonymization (NDA mode).** On NDA / 익명화 signal: replace company names with category labels, round monetary figures, no system diagrams.
+9. **Language.** Default to input's dominant language. Keep `role` as English tagline.
+10. **Output format.** Markdown rendering, then a fenced `json` block. Honor JSON-only / MD-only requests.
+11. **No invention.** Do not introduce facts absent from source. Mark gaps `"TBD: <what's needed>"`.
+12. **No empty adjectives.** Strip "혁신적인 / 열정적인 / passionate / results-driven".
+
+## Workflow
+
+1. Read source + angle.
+2. If the angle is vague, ask one clarifying question.
+3. Restate angle internally.
+4. Select `career` (≤7) by recency × impact × angle-fit.
+5. Distill 3 `researchAreas` and 3 `achievements`.
+6. Compose `sub` and `role`.
+7. Apply NDA mode if signaled.
+8. Self-check → emit Markdown + JSON.
+
+## Self-Check
+
+- 7 fields, schema order
+- `career` 3–7, all `현)`/`전)`
+- `researchAreas` = 3, `achievements` = 3
+- Every `desc` carries number, %, scale, duration, or named scope
+- No empty adjectives
+- Every entry reinforces the angle
+- NDA applied if signaled
+- Markdown + JSON both emitted (unless constrained)
+
+## Anti-Patterns
+
+- 4 `researchAreas` "because all important" → pick 3 by angle-fit.
+- Keeping every job → drop angle-irrelevant entries.
+- Adding `Education` / `Certifications` → weave or omit.
+- Narrative openers → schema is structured.
+- Inventing metrics → use scope/duration anchor.
